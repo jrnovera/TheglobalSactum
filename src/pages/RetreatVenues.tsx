@@ -1,41 +1,73 @@
-import { Star } from 'lucide-react';
-
-const sampleVenues = [
+const retreatVenueCards = [
   {
-    id: 1,
-    name: 'Sanctuary at Koh Samui',
-    location: 'Thailand',
-    type: 'Retreat Center',
-    description: 'A clifftop wellness sanctuary overlooking the Gulf of Thailand, designed for deep restoration and contemplative practice.',
-    rating: 5,
-    image: 'https://assets.softr-files.com/applications/beb70a8f-0916-4e41-ae78-a7d9a8579c3f/assets/5419bb56-2686-4b0e-b3b2-454dbf6f292d.jpeg',
+    name: 'Alpine Wellness Clinic [Test]',
+    tag: 'Switzerland',
+    type: 'Retreat Centre',
+    location: 'Grindelwald',
+    description:
+      'Set against pristine mountain air and thermal healing. Clinic is spring-fed natural wellness clinic offering altitude therapy, cryotherapy, and holistic European treatments.',
+    idealFor: 'Wellness Retreats, Detox & Cleansing',
+    capacity: '40',
+    pricingFrom: '$$',
+    image:
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
+    enquiry: true,
   },
   {
-    id: 2,
-    name: 'Mountain Temple Retreat',
-    location: 'Japan',
-    type: 'Wellness Sanctuary',
-    description: 'Nestled in the Japanese Alps, this ancient temple offers traditional healing practices in a setting of extraordinary natural beauty.',
-    rating: 5,
-    image: 'https://assets.softr-files.com/applications/beb70a8f-0916-4e41-ae78-a7d9a8579c3f/assets/0d61f2e6-8786-4cbd-9fd4-b320fb1011f9.png',
+    name: 'Serenity Springs Retreat [Test]',
+    tag: 'Australia',
+    type: 'Day Lodge',
+    location: 'Byron Bay',
+    description:
+      'Harness the arts of traditional immersion in the Byron Bay Hinterland, where warm stone, river mineral spring-fed pools, and lush tropical gardens invite rest & deep rest.',
+    idealFor: 'Yoga, Meditation, Wellness & Healing',
+    capacity: '30',
+    pricingFrom: '$$',
+    image:
+      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80',
+    enquiry: true,
   },
   {
-    id: 3,
-    name: 'Jungle Wellness Estate',
-    location: 'Bali, Indonesia',
-    type: 'Retreat Center',
-    description: 'A lush jungle estate where Balinese healing traditions meet modern wellness architecture, surrounded by rice terraces and sacred rivers.',
-    rating: 4,
-    image: 'https://assets.softr-files.com/applications/beb70a8f-0916-4e41-ae78-a7d9a8579c3f/assets/d0b503e0-16e8-4e19-8d62-825dcdd2312d.jpeg',
+    name: 'Sacred Valley Retreat [Test]',
+    tag: 'Peru',
+    type: 'Day Lodge',
+    location: 'Cusco',
+    description:
+      'High in Peru\'s Sacred Valley, where the mountains hold ancient ceremonies, plant medicine, and spiritual practice anchored in partnership with local communities.',
+    idealFor: 'Yoga & Shamanic, Meditation, Detox & Cleansing',
+    capacity: '25',
+    pricingFrom: '$$',
+    image:
+      'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=80',
+    enquiry: true,
   },
   {
-    id: 4,
-    name: 'Coastal Healing House',
-    location: 'Portugal',
-    type: 'Wellness Sanctuary',
-    description: 'A minimalist coastal retreat where the Atlantic meets ancient stone, offering space for silence, surf, and soul work.',
-    rating: 5,
-    image: 'https://assets.softr-files.com/applications/beb70a8f-0916-4e41-ae78-a7d9a8579c3f/assets/341c0dd0-2546-48dc-9aca-b16948e57ab8.png',
+    name: 'Coral Coast Eco Lodge [Test]',
+    tag: 'Maldives',
+    type: 'Retreat Centre',
+    location: 'Coral Bay',
+    description:
+      'Where the reef meets warm waters. An off-grid eco luxury sanctuary on the edge of tropical, powered by sun and surrounded by sea. Overflowing with light, air, and deep, deep rest.',
+    idealFor: 'Yoga, Wellness & Healing, Nature Immersion & Forest Bathing',
+    capacity: '20',
+    pricingFrom: '$$',
+    image:
+      'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1200&q=80',
+    enquiry: true,
+  },
+  {
+    name: 'Mountain Temple Sanctuary [Test]',
+    tag: 'Japan',
+    type: 'Retreat Centre',
+    location: 'Kyoto',
+    description:
+      'A traditional mountain sanctuary where silence becomes sacred. Rooted in classical Buddhist meditation, this is a place and destination built for deep contemplation and renewal.',
+    idealFor: 'Silent Retreats & Meditation, Urban Retreats, Meditation',
+    capacity: '15',
+    pricingFrom: '$$$',
+    image:
+      'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=1200&q=80',
+    enquiry: true,
   },
 ];
 
@@ -134,92 +166,182 @@ export default function RetreatVenues() {
         </div>
       </section>
 
-      {/* Venue Cards List */}
-      <section
-        className="bg-cream"
-        style={{ paddingTop: '64px', paddingBottom: '64px' }}
-      >
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6">
-          <div className="flex flex-col gap-6">
-            {sampleVenues.map((venue) => (
-              <div
-                key={venue.id}
-                className="grid grid-cols-1 md:grid-cols-[320px_1fr] bg-white overflow-hidden hover:shadow-md transition-shadow cursor-pointer"
-                style={{ borderRadius: '0' }}
+      {/* Venue Cards Grid */}
+      <section className="bg-cream" style={{ paddingTop: '64px', paddingBottom: '64px' }}>
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 space-y-6">
+          {/* Search Bar */}
+          <div className="bg-white border border-[#e3dfd7] p-4 shadow-sm flex items-center gap-4">
+            <input
+              type="search"
+              placeholder="Search"
+              className="flex-1 bg-transparent text-sm text-dark placeholder:text-muted outline-none"
+              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            />
+          </div>
+
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {retreatVenueCards.map((venue) => (
+              <article
+                key={venue.name}
+                className="bg-white border border-[#dfdbd2] shadow-sm flex flex-col hover:shadow-md transition-shadow"
               >
-                {/* Card Image */}
-                <div className="overflow-hidden" style={{ height: '240px' }}>
+                {/* Image */}
+                <div className="relative h-[200px] overflow-hidden">
                   <img
                     src={venue.image}
                     alt={venue.name}
                     className="w-full h-full object-cover"
                   />
+                  <span
+                    className="absolute top-3 left-3 px-3 py-1 text-white text-[0.6rem] uppercase tracking-[0.3em]"
+                    style={{
+                      fontFamily: "'Montserrat', sans-serif",
+                      backgroundColor: 'rgba(0,0,0,0.6)',
+                    }}
+                  >
+                    {venue.tag}
+                  </span>
                 </div>
 
-                {/* Card Content */}
-                <div style={{ padding: '24px 28px' }}>
+                {/* Content */}
+                <div className="flex-1 p-5 flex flex-col gap-3">
                   <h3
-                    className="text-dark"
                     style={{
-                      fontFamily: "'Prata', serif",
-                      fontSize: '1.25rem',
-                      fontWeight: 500,
-                      lineHeight: '1.4',
-                      paddingBottom: '8px',
+                      fontFamily: "'Cormorant Garamond', serif",
+                      fontSize: '1.4rem',
+                      color: '#2d2d2d',
                     }}
                   >
                     {venue.name}
                   </h3>
 
-                  {/* Rating */}
-                  <div className="flex items-center gap-1" style={{ paddingBottom: '8px' }}>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        size={14}
-                        fill={i < venue.rating ? '#F4BC4E' : '#ccc'}
-                        stroke="none"
-                      />
-                    ))}
+                  <div className="flex items-center gap-3">
+                    <span
+                      style={{
+                        fontFamily: "'Cormorant Garamond', serif",
+                        fontSize: '0.85rem',
+                        color: '#5c5c5c',
+                      }}
+                    >
+                      {venue.type}
+                    </span>
+                    <span className="text-[#ccc]">|</span>
+                    <span
+                      style={{
+                        fontFamily: "'Cormorant Garamond', serif",
+                        fontSize: '0.85rem',
+                        color: '#5c5c5c',
+                      }}
+                    >
+                      {venue.location}
+                    </span>
                   </div>
 
                   <p
-                    className="text-muted"
                     style={{
                       fontFamily: "'Cormorant Garamond', serif",
-                      fontSize: '15px',
-                      fontWeight: 400,
+                      fontSize: '0.85rem',
                       lineHeight: '1.6',
-                      paddingBottom: '12px',
+                      color: '#5c5c5c',
                     }}
                   >
                     {venue.description}
                   </p>
 
-                  <div className="flex items-center gap-4">
-                    <span
+                  <div>
+                    <p
                       style={{
-                        fontFamily: "'Cormorant Garamond', serif",
-                        fontSize: '13px',
-                        color: '#616161',
-                        fontWeight: 400,
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '0.65rem',
+                        letterSpacing: '0.3em',
+                        textTransform: 'uppercase',
+                        color: '#7d7364',
+                        marginBottom: '2px',
                       }}
                     >
-                      {venue.location}
-                    </span>
-                    <span
+                      Ideal For
+                    </p>
+                    <p
                       style={{
                         fontFamily: "'Cormorant Garamond', serif",
-                        fontSize: '13px',
-                        color: '#616161',
-                        fontWeight: 400,
+                        fontSize: '0.8rem',
+                        color: '#5c5c5c',
                       }}
                     >
-                      {venue.type}
-                    </span>
+                      {venue.idealFor}
+                    </p>
                   </div>
+
+                  <div>
+                    <p
+                      style={{
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontSize: '0.65rem',
+                        letterSpacing: '0.3em',
+                        textTransform: 'uppercase',
+                        color: '#7d7364',
+                        marginBottom: '2px',
+                      }}
+                    >
+                      Capacity
+                    </p>
+                    <p
+                      style={{
+                        fontFamily: "'Cormorant Garamond', serif",
+                        fontSize: '0.8rem',
+                        color: '#5c5c5c',
+                      }}
+                    >
+                      {venue.capacity}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p
+                        style={{
+                          fontFamily: "'Montserrat', sans-serif",
+                          fontSize: '0.65rem',
+                          letterSpacing: '0.3em',
+                          textTransform: 'uppercase',
+                          color: '#7d7364',
+                          marginBottom: '2px',
+                        }}
+                      >
+                        Pricing From
+                      </p>
+                      <p
+                        style={{
+                          fontFamily: "'Cormorant Garamond', serif",
+                          fontSize: '0.8rem',
+                          color: '#5c5c5c',
+                        }}
+                      >
+                        {venue.pricingFrom}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p
+                    style={{
+                      fontFamily: "'Montserrat', sans-serif",
+                      fontSize: '0.6rem',
+                      color: '#9a9590',
+                      fontStyle: 'italic',
+                    }}
+                  >
+                    Enquiry Price / Quotes Available
+                  </p>
+
+                  <button
+                    className="mt-auto w-full bg-dark text-cream py-2 text-xs uppercase tracking-[0.4em]"
+                    style={{ fontFamily: "'Cormorant Garamond', serif", borderRadius: 0 }}
+                  >
+                    Explore Venue
+                  </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
